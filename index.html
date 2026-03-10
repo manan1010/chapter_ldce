@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chapter: LDCE</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Reenie+Beanie&family=Patrick+Hand&family=Permanent+Marker&family=Indie+Flower&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink: #f4a7b9;
+    --yellow: #ffe066;
+    --mint: #a8e6cf;
+    --blue: #a0c4ff;
+    --orange: #ffb347;
+    --purple: #c9b1ff;
+    --red: #ff6b6b;
+    --cream: #fdf6ec;
+    --dark: #2d2d2d;
+    --tape: rgba(255,224,102,0.55);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #f5ede0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a97a' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    font-family: 'Patrick Hand', cursive;
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ======= HEADER ======= */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px 40px;
+    overflow: hidden;
+  }
+
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 30%, #ffeaa7 60%, #dfe6e9 100%);
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .sticker-top {
+    position: absolute;
+    font-size: 2rem;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  .sticker-top:nth-child(1) { top: 15px; left: 8%; animation-delay: 0s; }
+  .sticker-top:nth-child(2) { top: 20px; right: 10%; animation-delay: 0.5s; }
+  .sticker-top:nth-child(3) { top: 50px; left: 3%; animation-delay: 1s; }
+  .sticker-top:nth-child(4) { top: 40px; right: 4%; animation-delay: 1.5s; }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .chapter-label {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: #888;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h1.site-title {
+    position: relative;
+    z-index: 1;
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    color: var(--dark);
+    line-height: 1;
+    text-shadow: 4px 4px 0px var(--pink), 8px 8px 0px rgba(0,0,0,0.05);
+    letter-spacing: -2px;
+  }
+
+  .subtitle {
+    position: relative;
+    z-index: 1;
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: #666;
+    margin-top: 12px;
+  }
+
+  .underline-scribble {
+    position: relative;
+    z-index: 1;
+    margin: 16px auto 0;
+    width: 280px;
+  }
+
+  .washi-tape-strip {
+    position: absolute;
+    height: 28px;
+    width: 120%;
+    left: -10%;
+    opacity: 0.7;
+    transform: rotate(-1.5deg);
+  }
+  .washi-tape-strip.top { top: 0; background: repeating-linear-gradient(90deg, var(--pink) 0px, var(--pink) 20px, #f9c4d4 20px, #f9c4d4 40px); }
+  .washi-tape-strip.bottom { bottom: 0; background: repeating-linear-gradient(90deg, var(--mint) 0px, var(--mint) 20px, #b8f0d8 20px, #b8f0d8 40px); transform: rotate(1deg); }
+
+  /* ======= NAV ======= */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,246,236,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 3px dashed #d4b896;
+  }
+
+  nav a {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--dark);
+    border: 2.5px solid currentColor;
+    transition: all 0.2s;
+    position: relative;
+  }
+  nav a:hover { transform: rotate(-2deg) scale(1.08); }
+  nav a:nth-child(1) { background: var(--pink); border-color: #e88fa3; }
+  nav a:nth-child(2) { background: var(--yellow); border-color: #e6c800; }
+  nav a:nth-child(3) { background: var(--mint); border-color: #7dd4ac; }
+  nav a:nth-child(4) { background: var(--blue); border-color: #78aee8; }
+  nav a:nth-child(5) { background: var(--orange); border-color: #e09030; }
+  nav a:nth-child(6) { background: var(--purple); border-color: #a08ee0; }
+  nav a:nth-child(7) { background: var(--red); border-color: #e04848; color: white; }
+  nav a:nth-child(8) { background: var(--mint); border-color: #7dd4ac; }
+
+  /* ======= SECTIONS ======= */
+  section {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .section-tape {
+    position: absolute;
+    top: -10px;
+    left: -12px;
+    width: 60px;
+    height: 22px;
+    background: var(--tape);
+    transform: rotate(-3deg);
+    border-radius: 2px;
+    opacity: 0.8;
+  }
+
+  .section-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.2rem;
+    color: var(--dark);
+  }
+
+  .section-icon { font-size: 2rem; }
+
+  /* ======= TIMELINE ======= */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: repeating-linear-gradient(to bottom, var(--dark) 0, var(--dark) 8px, transparent 8px, transparent 14px);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+    animation: fadeSlideIn 0.5s ease both;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -34px;
+    top: 12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+  }
+
+  .timeline-card {
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: 4px;
+    padding: 20px 24px;
+    position: relative;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.12);
+    transform: rotate(-0.5deg);
+    transition: transform 0.2s;
+  }
+  .timeline-card:hover { transform: rotate(0deg) scale(1.01); }
+  .timeline-card:nth-child(even) .timeline-card { transform: rotate(0.5deg); }
+
+  .timeline-year {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .timeline-card h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .timeline-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+  }
+
+  .timeline-sticker {
+    position: absolute;
+    top: -14px;
+    right: 16px;
+    font-size: 1.6rem;
+    transform: rotate(10deg);
+  }
+
+  /* ======= PHOTO GALLERY ======= */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .photo-card {
+    background: white;
+    border: 2px solid var(--dark);
+    padding: 10px 10px 40px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+  }
+
+  .photo-card:nth-child(odd) { transform: rotate(-2deg); }
+  .photo-card:nth-child(even) { transform: rotate(1.5deg); }
+  .photo-card:hover { transform: rotate(0deg) scale(1.06) !important; z-index: 10; }
+
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border-radius: 2px;
+  }
+
+  .photo-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    text-align: center;
+    margin-top: 8px;
+    color: #555;
+    position: absolute;
+    bottom: 8px;
+    left: 0; right: 0;
+    padding: 0 8px;
+  }
+
+  .tape-corner {
+    position: absolute;
+    width: 40px;
+    height: 18px;
+    background: rgba(255,224,102,0.65);
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1deg);
+    border-radius: 2px;
+  }
+
+  /* ======= VIDEO SECTION ======= */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+  }
+
+  .video-card {
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    transform: rotate(-1deg);
+  }
+  .video-card:nth-child(even) { transform: rotate(1deg); }
+  .video-card:hover { transform: rotate(0) scale(1.03) !important; }
+
+  .video-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .play-btn {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    border: 3px solid var(--dark);
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+  }
+  .play-btn:hover { transform: scale(1.15); }
+
+  .video-info { padding: 12px 16px 16px; }
+  .video-info h3 { font-family: 'Caveat', cursive; font-size: 1.3rem; font-weight: 700; }
+  .video-info p { font-size: 0.9rem; color: #777; margin-top: 4px; }
+
+  /* ======= FRIENDS SECTION ======= */
+  .friends-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .friend-card {
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: 4px;
+    padding: 20px 18px;
+    width: 160px;
+    text-align: center;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+  .friend-card:nth-child(3n+1) { transform: rotate(-2deg); background: #fff5f8; }
+  .friend-card:nth-child(3n+2) { transform: rotate(1.5deg); background: #f5fff8; }
+  .friend-card:nth-child(3n) { transform: rotate(-1deg); background: #f5f8ff; }
+  .friend-card:hover { transform: rotate(0) scale(1.08) !important; z-index: 5; }
+
+  .friend-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    border: 3px solid var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  .friend-name {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .friend-role {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 4px;
+  }
+
+  /* ======= MESSAGES ======= */
+  .messages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .message-note {
+    padding: 22px 20px 28px;
+    border: 2px solid rgba(0,0,0,0.15);
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.08), inset 0 -3px 0 rgba(0,0,0,0.1);
+    transform: rotate(-1.5deg);
+    transition: transform 0.2s;
+    min-height: 160px;
+  }
+  .message-note:nth-child(even) { transform: rotate(1.5deg); }
+  .message-note:hover { transform: rotate(0) scale(1.04) !important; z-index: 5; }
+
+  .message-note::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 22px;
+    background: rgba(255,224,102,0.7);
+    border-radius: 2px;
+  }
+
+  .message-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .message-from {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.85rem;
+    color: #888;
+  }
+
+  /* ======= BLOOPERS ======= */
+  .bloopers-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .blooper-card {
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: 4px;
+    padding: 18px 20px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+    transform: rotate(0.8deg);
+  }
+  .blooper-card:nth-child(even) { transform: rotate(-0.8deg); }
+  .blooper-card:hover { transform: scale(1.03) rotate(0deg) !important; }
+
+  .blooper-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .blooper-card h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .blooper-card p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .blooper-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-family: 'Caveat', cursive;
+    border: 2px solid currentColor;
+    font-weight: 600;
+  }
+
+  /* ======= HACKATHONS ======= */
+  .hack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .hack-card {
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: 4px;
+    padding: 22px 22px 18px;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    transform: rotate(-1deg);
+    position: relative;
+  }
+  .hack-card:nth-child(even) { transform: rotate(0.8deg); }
+  .hack-card:hover { transform: rotate(0) scale(1.03) !important; }
+
+  .hack-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 2px solid currentColor;
+    margin-bottom: 12px;
+  }
+
+  .hack-card h3 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .hack-card p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* ======= SPOTS ======= */
+  .spots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .spot-card {
+    border: 2.5px solid var(--dark);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    transform: rotate(-1.2deg);
+    background: white;
+  }
+  .spot-card:nth-child(even) { transform: rotate(1deg); }
+  .spot-card:hover { transform: rotate(0) scale(1.06) !important; z-index: 5; }
+
+  .spot-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+  }
+
+  .spot-info {
+    padding: 10px 14px 14px;
+  }
+
+  .spot-info h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .spot-info p {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 4px;
+  }
+
+  /* ======= UPLOAD ZONE ======= */
+  .upload-zone {
+    border: 3px dashed #c0a882;
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    background: rgba(255,255,255,0.5);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .upload-zone:hover { background: rgba(255,255,255,0.85); }
+
+  .upload-icon { font-size: 3rem; margin-bottom: 12px; }
+  .upload-zone h3 { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+  .upload-zone p { color: #888; font-size: 0.95rem; }
+
+  .upload-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 28px;
+    background: var(--dark);
+    color: white;
+    border-radius: 30px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s;
+  }
+  .upload-btn:hover { transform: scale(1.05); }
+
+  /* ======= FOOTER ======= */
+  footer {
+    text-align: center;
+    padding: 50px 20px 40px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 60px;
+  }
+
+  .footer-tape {
+    position: absolute;
+    top: 0;
+    left: 0; right: 0;
+    height: 24px;
+    background: repeating-linear-gradient(90deg,
+      var(--purple) 0px, var(--purple) 20px,
+      #d8c8ff 20px, #d8c8ff 40px,
+      var(--blue) 40px, var(--blue) 60px,
+      var(--mint) 60px, var(--mint) 80px,
+      var(--yellow) 80px, var(--yellow) 100px,
+      var(--orange) 100px, var(--orange) 120px,
+      var(--pink) 120px, var(--pink) 140px
+    );
+    opacity: 0.7;
+  }
+
+  footer p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: #888;
+    margin-top: 8px;
+  }
+
+  footer .big-heart {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 8px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  /* ======= MISC ======= */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .divider {
+    text-align: center;
+    margin: 0 auto 60px;
+    position: relative;
+  }
+
+  .divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #c9a97a 0, #c9a97a 8px, transparent 8px, transparent 14px);
+  }
+
+  .divider span {
+    position: relative;
+    background: #f5ede0;
+    padding: 0 16px;
+    font-size: 1.5rem;
+  }
+
+  .add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border: 2.5px solid var(--dark);
+    border-radius: 30px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: white;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    margin-top: 20px;
+  }
+  .add-btn:hover { transform: scale(1.05); box-shadow: 5px 5px 0 rgba(0,0,0,0.12); }
+
+  .color-strip {
+    width: 100%;
+    height: 6px;
+    display: block;
+    margin-bottom: 10px;
+    border-radius: 3px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #f5ede0; }
+  ::-webkit-scrollbar-thumb { background: #c9a97a; border-radius: 5px; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: #fffdf8;
+    border: 3px solid var(--dark);
+    border-radius: 6px;
+    padding: 32px;
+    max-width: 480px;
+    width: 90%;
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.15);
+    position: relative;
+    transform: rotate(-1deg);
+    text-align: center;
+  }
+  .modal-box h2 { font-family: 'Permanent Marker', cursive; font-size: 2rem; margin-bottom: 12px; }
+  .modal-box p { font-size: 1.05rem; color: #555; line-height: 1.6; }
+  .modal-close {
+    position: absolute;
+    top: 12px; right: 16px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: var(--red);
+    color: white;
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+    border: 2px solid var(--dark);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-bg"></div>
+  <div class="washi-tape-strip top"></div>
+  <span class="sticker-top">🎓</span>
+  <span class="sticker-top">⚡</span>
+  <span class="sticker-top">📸</span>
+  <span class="sticker-top">🚀</span>
+  <div class="chapter-label">✦ 2022 — 2026 ✦</div>
+  <h1 class="site-title">Chapter: LDCE</h1>
+  <p class="subtitle">Four years. Infinite memories. One family. 💛</p>
+  <svg class="underline-scribble" viewBox="0 0 280 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 10 Q35 2 70 10 Q105 18 140 10 Q175 2 210 10 Q245 18 275 10" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="washi-tape-strip bottom"></div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#timeline">📅 Timeline</a>
+  <a href="#gallery">📸 Gallery</a>
+  <a href="#videos">🎬 Videos</a>
+  <a href="#friends">👥 Squad</a>
+  <a href="#messages">💌 Messages</a>
+  <a href="#bloopers">😂 Bloopers</a>
+  <a href="#hackathons">⚡ Projects</a>
+  <a href="#spots">📍 Our Spots</a>
+</nav>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-header">
+    <div class="section-tape"></div>
+    <span class="section-icon">📅</span>
+    <h2 class="section-title">Timeline of 4 Years</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--mint);">🌱</div>
+      <div class="timeline-card" style="border-left: 5px solid var(--mint);">
+        <span class="timeline-sticker">🌟</span>
+        <div class="timeline-year" style="color: #2ab87d;">Year 1 — 2022</div>
+        <h3>The Beginning 🚪</h3>
+        <p>First day at LDCE. New faces, new classrooms, orientation chaos. The year of discovering the campus, finding your tribe, and surviving the first sem exams.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--blue);">📘</div>
+      <div class="timeline-card" style="border-left: 5px solid var(--blue);">
+        <span class="timeline-sticker">💡</span>
+        <div class="timeline-year" style="color: #4a90e2;">Year 2 — 2023</div>
+        <h3>Getting Comfortable 😌</h3>
+        <p>Started finding our rhythm. Labs got intense, late-night study sessions happened, first big projects kicked off. The squad started feeling like family.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--orange);">🔥</div>
+      <div class="timeline-card" style="border-left: 5px solid var(--orange);">
+        <span class="timeline-sticker">🏆</span>
+        <div class="timeline-year" style="color: #e08030;">Year 3 — 2024</div>
+        <h3>Hitting Our Stride 💪</h3>
+        <p>Hackathons, internships, club activities, PRAKALPA projects in full swing. Things got real — and so did the fun. Some of the best memories happened this year.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--pink);">💖</div>
+      <div class="timeline-card" style="border-left: 5px solid var(--pink);">
+        <span class="timeline-sticker">🎓</span>
+        <div class="timeline-year" style="color: #d4567a;">Year 4 — 2025-26</div>
+        <h3>The Final Chapter 🥺</h3>
+        <p>Last labs. Last exams. Final projects. Capstone presentations. The bittersweet feeling of knowing it's all wrapping up — but the memories will last forever.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <button class="add-btn" onclick="showModal('Add a memory to the timeline!', 'Click \'Edit\' in the code to add your own year-wise milestones, trips, events, achievements and special moments to the timeline! ✏️')">
+      ＋ Add Your Memory
+    </button>
+  </div>
+</section>
+
+<div class="divider"><span>✂ ✦ ✂</span></div>
+
+<!-- PHOTO GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-tape" style="background: var(--pink); opacity: 0.6;"></div>
+    <span class="section-icon">📸</span>
+    <h2 class="section-title">Photo Gallery</h2>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-card" onclick="showModal('Add Your Photos 📸', 'Drop your favorite college photos here! From batch photos to lab selfies to canteen chaos — all of it belongs in here.')">
+      <div class="tape-corner"></div>
+      <div class="photo-placeholder" style="background: #fff0f5;">🤳</div>
+      <div class="photo-caption">First Day Ever</div>
+    </div>
+    <div class="photo-card" onclick="showModal('Add Your Photos 📸', 'Capture those squad moments!')">
+      <div class="tape-corner" style="background: rgba(160,196,255,0.7);"></div>
+      <div class="photo-placeholder" style="background: #f0f5ff;">🎉</div>
+      <div class="photo-caption">Fresher's Party</div>
+    </div>
+    <div class="photo-card">
+      <div class="tape-corner" style="background: rgba(168,230,207,0.7);"></div>
+      <div class="photo-placeholder" style="background: #f0fff5;">🔬</div>
+      <div class="photo-caption">Lab Days</div>
+    </div>
+    <div class="photo-card">
+      <div class="tape-corner" style="background: rgba(255,179,71,0.7);"></div>
+      <div class="photo-placeholder" style="background: #fff8f0;">🍕</div>
+      <div class="photo-caption">Canteen Crew</div>
+    </div>
+    <div class="photo-card">
+      <div class="tape-corner"></div>
+      <div class="photo-placeholder" style="background: #fff5ff;">🏆</div>
+      <div class="photo-caption">Victory Moments</div>
+    </div>
+    <div class="photo-card">
+      <div class="tape-corner" style="background: rgba(201,177,255,0.7);"></div>
+      <div class="photo-placeholder" style="background: #f8f0ff;">🌅</div>
+      <div class="photo-caption">Campus Sunsets</div>
+    </div>
+    <div class="photo-card">
+      <div class="tape-corner"></div>
+      <div class="photo-placeholder" style="background: #f5fff5;">🎭</div>
+      <div class="photo-caption">Cultural Fest</div>
+    </div>
+    <div class="photo-card" onclick="showModal('📸 Add Photos', 'Replace the emoji placeholders with your actual photos using img tags — your college moments deserve the spotlight!')">
+      <div class="tape-corner"></div>
+      <div class="photo-placeholder" style="background: #f0f8ff; border: 3px dashed #aaa;">➕</div>
+      <div class="photo-caption">Add More...</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>🎬</span></div>
+
+<!-- VIDEO MEMORIES -->
+<section id="videos">
+  <div class="section-header">
+    <div class="section-tape" style="background: var(--blue); opacity:0.5;"></div>
+    <span class="section-icon">🎬</span>
+    <h2 class="section-title">Video Memories</h2>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-thumb" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <h3>Farewell Highlights 🥹</h3>
+        <p>The tears, the laughs, the last goodbyes on campus</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <h3>Batch Rewind 2022-26 🎞️</h3>
+        <p>A cinematic year-by-year compilation</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <h3>Project Showcase 🚀</h3>
+        <p>All the late nights turned into demos</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <h3>Trip Diaries 🗺️</h3>
+        <p>Every adventure, every road trip, every unplanned outing</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 24px;">
+    <div class="upload-zone" onclick="showModal('Upload Videos 🎬', 'Add your video files or YouTube/Drive links to the video cards above. Each card can embed a video or link to your shared album!')">
+      <div class="upload-icon">🎥</div>
+      <h3>Drop Your Videos Here</h3>
+      <p>Reels, Vlogs, Compilations — add them all</p>
+      <button class="upload-btn">+ Add Video</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>👥</span></div>
+
+<!-- FRIENDS SQUAD -->
+<section id="friends">
+  <div class="section-header">
+    <div class="section-tape" style="background: var(--yellow); opacity:0.6;"></div>
+    <span class="section-icon">👥</span>
+    <h2 class="section-title">The Squad</h2>
+  </div>
+
+  <div class="friends-grid">
+    <div class="friend-card">
+      <div class="friend-avatar" style="background: #fff0f5;">😎</div>
+      <div class="friend-name">Your Name</div>
+      <div class="friend-role">The Mastermind 🧠</div>
+    </div>
+    <div class="friend-card">
+      <div class="friend-avatar" style="background: #f5fff8;">🤓</div>
+      <div class="friend-name">Friend 2</div>
+      <div class="friend-role">The Coder ⌨️</div>
+    </div>
+    <div class="friend-card">
+      <div class="friend-avatar" style="background: #f5f8ff;">😄</div>
+      <div class="friend-name">Friend 3</div>
+      <div class="friend-role">The Joker 😂</div>
+    </div>
+    <div class="friend-card">
+      <div class="friend-avatar" style="background: #fffdf0;">🙃</div>
+      <div class="friend-name">Friend 4</div>
+      <div class="friend-role">The Foodie 🍕</div>
+    </div>
+    <div class="friend-card">
+      <div class="friend-avatar" style="background: #fff5ff;">😇</div>
+      <div class="friend-name">Friend 5</div>
+      <div class="friend-role">The Topper 📚</div>
+    </div>
+    <div class="friend-card" onclick="showModal('Add Your Squad 👥', 'Replace these placeholder cards with your friends\' names, photos, and their iconic squad role!')">
+      <div class="friend-avatar" style="background: #f0f0f0; border-style: dashed;">➕</div>
+      <div class="friend-name">Add Friend</div>
+      <div class="friend-role">Who's missing?</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>💌</span></div>
+
+<!-- MESSAGES -->
+<section id="messages">
+  <div class="section-header">
+    <div class="section-tape" style="background: var(--purple); opacity:0.5;"></div>
+    <span class="section-icon">💌</span>
+    <h2 class="section-title">Messages from Friends</h2>
+  </div>
+
+  <div class="messages-grid">
+    <div class="message-note" style="background: #fffde7;">
+      <div class="message-text">"These 4 years went by so fast. Miss you all already. Best batch ever, no debate! 🥹"</div>
+      <div class="message-from">— A Friend</div>
+    </div>
+    <div class="message-note" style="background: #fce4ec;">
+      <div class="message-text">"From strangers in orientation to family — this batch is something else. Love you all! ❤️"</div>
+      <div class="message-from">— Another Friend</div>
+    </div>
+    <div class="message-note" style="background: #e8f5e9;">
+      <div class="message-text">"The canteen, the labs, the chaos — I'd do it all over again with you guys in a heartbeat 🍕"</div>
+      <div class="message-from">— Canteen Buddy</div>
+    </div>
+    <div class="message-note" style="background: #e3f2fd;">
+      <div class="message-text">"Remember when we submitted that project at 11:58 PM? Greatest team ever, no question 😂"</div>
+      <div class="message-from">— Deadline Warrior</div>
+    </div>
+    <div class="message-note" style="background: #f3e5f5;">
+      <div class="message-text">"LDCE gave me knowledge. You all gave me memories that no textbook could ever teach 📖✨"</div>
+      <div class="message-from">— A Philosopher</div>
+    </div>
+    <div class="message-note" style="background: #fff8e1; border-style: dashed; cursor: pointer;" onclick="showModal('Add a Message 💌', 'Add your friends\' farewell notes and heartfelt messages to this section. Each sticky note is a forever memory!')">
+      <div class="message-text" style="color: #bbb; text-align:center; padding-top: 20px;">+ Add a message from a friend...</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>😂</span></div>
+
+<!-- BLOOPERS -->
+<section id="bloopers">
+  <div class="section-header">
+    <div class="section-tape" style="background: var(--orange); opacity:0.5;"></div>
+    <span class="section-icon">😂</span>
+    <h2 class="section-title">Funny Moments & Bloopers</h2>
+  </div>
+
+  <div class="bloopers-list">
+    <div class="blooper-card" style="background: #fffde7;">
+      <span class="blooper-emoji">😅</span>
+      <h3>The "Proxy" Incident</h3>
+      <p>That one time someone answered proxy for a friend and the professor called them up to the board.</p>
+      <span class="blooper-tag" style="color: #e08030; border-color: #e08030;">Legend</span>
+    </div>
+    <div class="blooper-card" style="background: #fce4ec;">
+      <span class="blooper-emoji">💤</span>
+      <h3>Sleeping in 8 AM Lecture</h3>
+      <p>The front-bencher fell asleep while the prof was literally standing next to them. Iconic.</p>
+      <span class="blooper-tag" style="color: #d4567a; border-color: #d4567a;">Classic</span>
+    </div>
+    <div class="blooper-card" style="background: #e8f5e9;">
+      <span class="blooper-emoji">💻</span>
+      <h3>The Lab Assignment Panic</h3>
+      <p>"Copy kardo yaar, 5 minutes bache hain." — said in every single lab, every single sem.</p>
+      <span class="blooper-tag" style="color: #2ab87d; border-color: #2ab87d;">Relatable</span>
+    </div>
+    <div class="blooper-card" style="background: #e3f2fd;">
+      <span class="blooper-emoji">🍕</span>
+      <h3>Canteen Conspiracy</h3>
+      <p>The canteen somehow ran out of our favourite dish exactly when we showed up. Every. Single. Time.</p>
+      <span class="blooper-tag" style="color: #4a90e2; border-color: #4a90e2;">Cursed</span>
+    </div>
+    <div class="blooper-card" style="background: #f3e5f5;">
+      <span class="blooper-emoji">📱</span>
+      <h3>WhatsApp Group Chaos</h3>
+      <p>3AM: "Kal exam hai?" / "Haan bhai" / "Kya syllabus hai?" 200+ messages later, nobody studied.</p>
+      <span class="blooper-tag" style="color: #8b5cf6; border-color: #8b5cf6;">Every Night</span>
+    </div>
+    <div class="blooper-card" style="background: #fff8f0; border-style: dashed; cursor: pointer;" onclick="showModal('Add a Blooper 😂', 'Every batch has its legendary stories. Add your funniest, most embarrassing, most iconic college moments here!')">
+      <span class="blooper-emoji">➕</span>
+      <h3>Add Your Story</h3>
+      <p>Every batch has that one story that gets told at every reunion...</p>
+      <span class="blooper-tag" style="color: #aaa; border-color: #ccc;">Add It!</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>⚡</span></div>
+
+<!-- PROJECTS & HACKATHONS -->
+<section id="hackathons">
+  <div class="section-header">
+    <div class="section-tape" style="background: var(--blue); opacity:0.5;"></div>
+    <span class="section-icon">⚡</span>
+    <h2 class="section-title">Projects & Hackathon Highlights</h2>
+  </div>
+
+  <div class="hack-grid">
+    <div class="hack-card">
+      <span class="hack-badge" style="background: #fffde7; color: #e08030; border-color: #e08030;">🏆 Winner</span>
+      <h3>Your Project Name Here</h3>
+      <p>Describe your project — what it did, who built it, what award it won. Add the year, event name, and your stack.</p>
+    </div>
+    <div class="hack-card">
+      <span class="hack-badge" style="background: #e3f2fd; color: #4a90e2; border-color: #4a90e2;">🚀 Finalist</span>
+      <h3>EY Techathon 6.0</h3>
+      <p>Participated in EY's national-level hackathon. Built something that combined AI with real-world engineering problems.</p>
+    </div>
+    <div class="hack-card">
+      <span class="hack-badge" style="background: #e8f5e9; color: #2ab87d; border-color: #2ab87d;">💡 Capstone</span>
+      <h3>Smart Street Light System</h3>
+      <p>Arduino + AI + GSM/GPS for accident detection. The one project that kept you up at 2AM and made it worth it.</p>
+    </div>
+    <div class="hack-card">
+      <span class="hack-badge" style="background: #fce4ec; color: #d4567a; border-color: #d4567a;">🌱 PRAKALPA</span>
+      <h3>Club Projects</h3>
+      <p>All the initiatives led through PRAKALPA — community tech projects, workshops, and drives that made an impact.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>📍</span></div>
+
+<!-- FAVOURITE SPOTS -->
+<section id="spots">
+  <div class="section-header">
+    <div class="section-tape" style="background: var(--mint); opacity:0.5;"></div>
+    <span class="section-icon">📍</span>
+    <h2 class="section-title">Our Favourite Spots on Campus</h2>
+  </div>
+
+  <div class="spots-grid">
+    <div class="spot-card">
+      <div class="spot-image" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">🍽️</div>
+      <div class="spot-info">
+        <h3>The Canteen</h3>
+        <p>Where every plan was made and every problem solved over chai.</p>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-image" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">📚</div>
+      <div class="spot-info">
+        <h3>The Library</h3>
+        <p>Mostly naps, occasionally actual studying. Peak efficiency.</p>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-image" style="background: linear-gradient(135deg, #d4fc79, #96e6a1);">🌳</div>
+      <div class="spot-info">
+        <h3>The Garden / Bench</h3>
+        <p>That one spot everyone knew but nobody could describe directions to.</p>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-image" style="background: linear-gradient(135deg, #f093fb, #f5576c);">⚙️</div>
+      <div class="spot-info">
+        <h3>The EE Lab</h3>
+        <p>Oscilloscopes, soldering burns, and memories that spark joy.</p>
+      </div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-image" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">🎤</div>
+      <div class="spot-info">
+        <h3>The Auditorium</h3>
+        <p>Every presentation, every cultural show, every farewell speech.</p>
+      </div>
+    </div>
+    <div class="spot-card" onclick="showModal('Add a Spot 📍', 'Add your own favourite corner of LDCE — the secret rooftop, the corner desk in the library, the specific bench outside. Every spot has a story!')">
+      <div class="spot-image" style="background: #f0f0f0; border-right:none; cursor:pointer;">➕</div>
+      <div class="spot-info">
+        <h3>Add Your Spot</h3>
+        <p>Every campus has that one hidden gem...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-tape"></div>
+  <span class="big-heart">💛</span>
+  <p>Chapter: LDCE — 2022 to 2026</p>
+  <p style="margin-top:8px; font-size:1rem; color:#aaa;">Made with love, late nights & endless chai ☕</p>
+  <p style="margin-top:16px; font-size: 1.4rem; font-family: 'Permanent Marker', cursive; color: #c9a97a;">Not the end. Just the beginning. 🚀</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">✕</button>
+    <h2 id="modal-title">Title</h2>
+    <p id="modal-body">Body</p>
+    <div style="margin-top:20px; font-size: 2rem;" id="modal-emoji">✏️</div>
+  </div>
+</div>
+
+<script>
+  function showModal(title, body) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = body;
+    document.getElementById('modal').classList.add('active');
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) {
+      document.getElementById('modal').classList.remove('active');
+    }
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = e.target.dataset.transform || 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section').forEach(s => {
+    s.style.opacity = '0';
+    s.style.transform = 'translateY(30px)';
+    s.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(s);
+  });
+
+  // Nav smooth scroll
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
